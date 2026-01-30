@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  alpine-git:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app # Mount direktori proyek ke dalam container di /app
+    working_dir: /app # Tentukan working directory yang sama dengan mount
+    stdin_open: true # Biarkan container tetap terbuka untuk interaksi shell
+    tty: true # Memungkinkan shell interaktif
